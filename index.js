@@ -1,5 +1,6 @@
 import express from "express"
 import carro from "./router/carro.js"
+import database from "./config/database.js"
 
 
 
@@ -11,8 +12,14 @@ app.use(express.json())
 app.use("/api/v1/carro" , carro)
 
 
+database.db
+.sync({force: false})
+.then((_)=>{
+    app.listen(3000, ()=>{
+        console.log("servidor rodando porta 3000")
+    })
+})
 
-
-app.listen(3000, () => {
-    console.log("servidor ouvindo na porta 3000")
+.catch((e)=>{
+    console.log(e)
 })
