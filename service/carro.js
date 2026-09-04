@@ -5,32 +5,40 @@ class ServiceCarro {
         return RepositoryCarro.Find()
     }
 
-    Detalhe(id) {
-       //  if (!id) {
-       //      throw new Error("Favor informar o ID")
-       //  }
-       //
-       //  const carro = RepositoryCarro.find(it => it.id == id)
-       //
-       //  if (!carro) {
-       //      throw new Error(`ID ${id} do carro não encontrado`)
-       //  }
-
-        // return carro
+    async Detalhe(id ) {
+         if (!id) {
+             throw new Error("Favor informar o ID")
+         }
+       
+         const carro = await RepositoryCarro.Detalhes(id)
+       
+         if (!carro) {
+             throw new Error(`ID ${id} do carro não encontrado`)
+         }
+       return carro
     }
     //FUNÇÃO(PARAMETRO)
-    Criar(id, marca, ano) {
+   async Criar(marca, ano) {
 
-        //    if (!id || !marca || !ano) {
-        //        throw new Error("Favor informar todos os dados ")
-        //
-        //    }
-        //
-        //    RepositoryCarro.push({ id, marca, ano })
-        return { id, marca, ano }
+           if (!marca || !ano) {
+               throw new Error("Favor informar todos os dados ")
+       ''
+           }
+       
+ const carro = await RepositoryCarro.Create(marca,ano)
+        return { carro}
     }
 
-    Alterar() { }
+   async Alterar(id,marca,ano) {
+        if (!id||!ano) {
+            throw new Error("Favor informar os dados");
+        }
+      
+
+      const carroalterado = await RepositoryCarro.Update(id,marca,ano)
+      
+      return carroalterado
+     }
 
     Deletar(id) {
         //

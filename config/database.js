@@ -13,7 +13,8 @@ class Database {
             database: "exemplo",
             host: "localhost",
             username: "root",
-            dialect: "mysql"
+            dialect: "mysql",
+            password:""
         })
 
     }

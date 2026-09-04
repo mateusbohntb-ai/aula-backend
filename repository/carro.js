@@ -8,12 +8,31 @@ return carro
 
 }
 
-async Create(){
-    
+async Detalhes(id){
+    const dd =await carros.findByPk(id)
+
+ return dd
 }
 
-async Update(){
+async Create(marca,ano){
+    const criarcarros = await carros.create({marca,ano})
+
+    return criarcarros
+}
+
+async Update(id,marca,ano){
     
+        const update = await carros.findByPk(id)
+
+        if(!update){
+            throw new Error("Carro não encontrado");
+        }
+        update.marca = marca
+        update.ano = ano
+    
+        await update.save()
+
+return dddd
 }
 
 async Delete(){
