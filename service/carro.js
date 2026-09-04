@@ -30,7 +30,7 @@ class ServiceCarro {
     }
 
    async Alterar(id,marca,ano) {
-        if (!id||!ano) {
+        if (!id||!marca||!ano) {
             throw new Error("Favor informar os dados");
         }
       
@@ -40,15 +40,15 @@ class ServiceCarro {
       return carroalterado
      }
 
-    Deletar(id) {
-        //
-        //     if (!id) {
-        //         throw new Error("Favor informar todos os dados ")
-        //     }
-        //
-        //     RepositoryCarro.splice(it => it.id === id, 1)
-        //
-        //     return id
+    async Deletar(id) {
+       
+            if (!id) {
+                throw new Error("Favor informar todos os dados ")
+            }
+       
+            const Deletarc = await RepositoryCarro.Delete(id)
+       
+            return Deletarc
     }
 
 

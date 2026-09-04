@@ -50,7 +50,7 @@ class ControllerCarro {
  async  Alterar(req, res) {
         try {
              const { marca, ano } = req.body
-            const id = req.params.id
+            const id = Number(req.params.id)
 
             await ServiceCarro.Alterar(id, marca, ano)
             
@@ -66,19 +66,19 @@ class ControllerCarro {
 
 
 
-    Deletar(req, res) {
+  async  Deletar(req, res) {
         try {
 
             const id = req.params.id
 
-            ServiceCarro.Deletar(id)
+         await ServiceCarro.Deletar(id)
 
             res.status(204).send({
                 mensagem: "Deletado"
             })
         } catch (error) {
             res.status(500).send({
-                mensagem: error.menssage
+                mensagem: error.message
             })
         }
 

@@ -32,11 +32,20 @@ async Update(id,marca,ano){
     
         await update.save()
 
-return dddd
+return update
 }
 
-async Delete(){
+async Delete(id){
     
+const deletcarro = await carros.findByPk(id)
+
+if(!deletcarro){
+    throw new Error("Carro não encontrado");    
+}
+ await deletcarro.destroy()
+
+ return deletcarro
+
 }
 
 
