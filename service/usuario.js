@@ -30,7 +30,10 @@ class ServiceUsuario {
 
         }
 
-        const novousuario = await RepositoryUsuario.Create(email, senha)
+     const senhaCriptografada = await bcrypt.hash(senha,12)
+
+
+        const novousuario = await RepositoryUsuario.Create(email, senhaCriptografada)
         return { novousuario }
     }
 
@@ -39,8 +42,12 @@ class ServiceUsuario {
             throw new Error("Favor informar os dados");
         }
 
+             const senhaCriptografada =!senha//ternario 
+             ?undefined
+             : await bcrypt.hash(senha,12)
 
-        const usuarioalterado = await RepositoryUsuario.Update(id, email, senha)
+
+        const usuarioalterado = await RepositoryUsuario.Update(id, email, senhaCriptografada )
 
         return usuarioalterado
     }
@@ -58,30 +65,30 @@ class ServiceUsuario {
 
     async Login(email, senha) {
 
-        if (!email || !senha) {
-            throw new Error("Email ou senha inválido ")
+        if(!email || !senha) {
+            throw new Error("Email ou senha inválido")
         }
 
-        const usuario = await RepositoryUsuario.FindByEmail()
+        const usuario = await RepositoryUsuario.FindByEmail(email)
 
-
-        if (!usuario) {
-            throw new Error("Email ou senha invalido ")
+        if(!usuario) {
+            throw new Error("Email ou senha inválido")
         }
-        if (
-            !(await bcrypt.compare(String(senha), usuario.senha))
+
+        if(
+           !(await bcrypt.compare(String(senha), usuario.senha)) 
         ) {
-            throw new Error("Email ou senha inválido");
-
+            throw new Error("Email ou senha inválido")
         }
 
         return jwt.sign(
             { id: usuario.id, email },
             segredo,
-            { expiresIn :60*60}
+            { expiresIn: 60 * 60 }
         )
-
     }
+
+    
 }
 
 export default new ServiceUsuario

@@ -50,7 +50,7 @@ class ControllerUsuario {
  async  Alterar(req, res) {
         try {
              const { email, senha } = req.body
-            const id = Number(req.params.id)
+            const id = Number(req.session.id)
 
             await ServiceCarro.Alterar(id, email, senha)
             

@@ -1,56 +1,56 @@
 import usuario from "../model/usuario.js"
 //INSERT INTO carros(id, marca, ano) VALUES ("Fiat" , 1989)
-class RepositoryUsuario{
-async Find(){
-    const buscartodos = await usuario.findAll()
+class RepositoryUsuario {
+    async Find() {
+        const buscartodos = await usuario.findAll()
 
-return buscartodos
+        return buscartodos
 
-}
+    }
 
-async Detalhes(id){
-    const detalhes =await usuario.findByPk(id)
+    async Detalhes(id) {
+        const detalhes = await usuario.findByPk(id)
 
- return detalhes
-}
+        return detalhes
+    }
 
-async Create(email,senha){
-    const criarusuario = await usuario.create({email,senha})
+    async Create(email, senha) {
+        const criarusuario = await usuario.create({ email, senha })
 
-    return criarusuario
-}
+        return criarusuario
+    }
 
-async Update(id,email,senha){
-    
+    async Update(id, email, senha) {
+
         const update = await usuario.findByPk(id)
 
-        if(!update){
+        if (!update) {
             throw new Error("Carro não encontrado");
         }
         update.email = email
         update.senha = senha
-    
+
         await update.save()
 
-return update
-}
+        return update
+    }
 
-async Delete(id){
-    
-const deleteusuario = await usuario.findByPk(id)
+    async Delete(id) {
 
-if(!deleteusuario){
-    throw new Error("Usuario não encontrado");    
-}
- await deleteusuario.destroy()
+        const deleteusuario = await usuario.findByPk(id)
 
- return deleteusuario
+        if (!deleteusuario) {
+            throw new Error("Usuario não encontrado");
+        }
+        await deleteusuario.destroy()
 
-}
+        return deleteusuario
 
-findByEmail(email){
-    return usuario.findOne({where : {email} })
-}
+    }
+
+   async FindByEmail(email) {
+        return  usuario.findOne({ where: { email } })
+    }
 
 
 }
